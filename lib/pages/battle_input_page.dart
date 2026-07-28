@@ -1,17 +1,155 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
-class BattleInputPage extends StatelessWidget {
+class BattleInputPage extends StatefulWidget {
   const BattleInputPage({super.key});
+
+  @override
+  State<BattleInputPage> createState() => _BattleInputPageState();
+}
+
+class _BattleInputPageState extends State<BattleInputPage> {
+
+  DateTime _startDateTime = DateTime.now();
+
+  final _shopController = TextEditingController();
+  final _machineController = TextEditingController();
+  final _machineNumberController = TextEditingController();
+  final _totalGameController = TextEditingController();
+  final _bigController = TextEditingController();
+  final _regController = TextEditingController();
+  final _startGameController = TextEditingController();
+
+  String _formatDateTime(DateTime dateTime) {
+    return DateFormat('yyyy/MM/dd HH:mm').format(dateTime);
+  }
+
+  @override
+  void dispose() {
+    _shopController.dispose();
+    _machineController.dispose();
+    _machineNumberController.dispose();
+    _totalGameController.dispose();
+    _bigController.dispose();
+    _regController.dispose();
+    _startGameController.dispose();
+    super.dispose();
+  }
+
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String label,
+    TextInputType keyboardType = TextInputType.text,
+  }) {
+    return TextField(
+      controller: controller,
+      keyboardType: keyboardType,
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('実戦入力'),
-      ),
-      body: const Center(
-        child: Text('ここに入力画面を作っていきます'),
-      ),
+        appBar: AppBar(
+          title: const Text('実戦入力'),
+        ),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+
+              GestureDetector(
+                onTap: () {
+                  // あとで日時変更処理を書く
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.calendar_today),
+                      const SizedBox(width: 12),
+                      Text(_formatDateTime(_startDateTime)),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              _buildTextField(
+                controller: _shopController,
+                label: '店舗',
+              ),
+
+              const SizedBox(height: 16),
+
+              _buildTextField(
+                controller: _machineController,
+                label: '機種',
+              ),
+
+              const SizedBox(height: 16),
+
+              _buildTextField(
+                controller: _machineNumberController,
+                label: '台番号',
+                keyboardType: TextInputType.number,
+              ),
+
+              const SizedBox(height: 32),
+
+              _buildTextField(
+                controller: _totalGameController,
+                label: '総回転数',
+                keyboardType: TextInputType.number,
+              ),
+
+              const SizedBox(height: 16),
+
+              _buildTextField(
+                controller: _bigController,
+                label: 'BIG回数',
+                keyboardType: TextInputType.number,
+              ),
+
+              const SizedBox(height: 16),
+
+              _buildTextField(
+                controller: _regController,
+                label: 'REG回数',
+                keyboardType: TextInputType.number,
+              ),
+
+              const SizedBox(height: 16),
+
+              _buildTextField(
+                controller: _startGameController,
+                label: '現在ハマり(G)',
+                keyboardType: TextInputType.number,
+              ),
+
+              const SizedBox(height: 60),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('開始'),
+                ),
+              ),
+            ],
+          ),
+        ),
     );
-  }
+    }
 }
