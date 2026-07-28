@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'battle_input_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -41,7 +42,14 @@ class HomePage extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const BattleInputPage(),
+                      ),
+                    );
+                  },
                   child: const Text('🎰 実戦開始'),
                 ),
               ),
