@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'battle_input_page.dart';
+import 'game_input_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -46,7 +46,7 @@ class HomePage extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const BattleInputPage(),
+                        builder: (_) => const GameInputPage(),
                       ),
                     );
                   },

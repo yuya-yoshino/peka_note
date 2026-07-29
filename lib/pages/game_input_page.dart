@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'game_page.dart';
 
-class BattleInputPage extends StatefulWidget {
-  const BattleInputPage({super.key});
+class GameInputPage extends StatefulWidget {
+  const GameInputPage({super.key});
 
   @override
-  State<BattleInputPage> createState() => _BattleInputPageState();
+  State<GameInputPage> createState() => _GameInputPageState();
 }
 
-class _BattleInputPageState extends State<BattleInputPage> {
+class _GameInputPageState extends State<GameInputPage> {
 
   DateTime _startDateTime = DateTime.now();
 
@@ -142,7 +143,20 @@ class _BattleInputPageState extends State<BattleInputPage> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => GamePage(
+                          shop: _shopController.text,
+                          machine: _machineController.text,
+                          machineNumber: _machineNumberController.text,
+                        ),
+                      ),
+                    );
+
+                  },
                   icon: const Icon(Icons.play_arrow),
                   label: const Text('開始'),
                 ),
