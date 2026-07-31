@@ -1,4 +1,4 @@
-package com.example.peka_note
+package com.example.gogo_note
 
 import io.flutter.embedding.android.FlutterActivity
 

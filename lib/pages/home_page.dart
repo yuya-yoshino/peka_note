@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'game_input_page.dart';
+import 'history_list_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -9,7 +10,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('PEKA! NOTE'),
+        title: const Text('GoGo Note'),
         centerTitle: true,
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
@@ -20,24 +21,12 @@ class HomePage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text(
-                'PEKA!',
-                style: TextStyle(
-                  fontSize: 42,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.greenAccent,
-                ),
+              Image.asset(
+                'assets/images/logo.png',
+                width: 250,
+                height: 250,
               ),
-              const Text(
-                'NOTE',
-                style: TextStyle(
-                  fontSize: 22,
-                  color: Colors.white,
-                  letterSpacing: 4,
-                ),
-              ),
-
-              const SizedBox(height: 60),
+              const SizedBox(height: 40),
 
               SizedBox(
                 width: double.infinity,
@@ -59,7 +48,14 @@ class HomePage extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const HistoryListPage(),
+                      ),
+                    );
+                  },
                   child: const Text('📊 実戦履歴'),
                 ),
               ),

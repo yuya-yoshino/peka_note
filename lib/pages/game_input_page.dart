@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'game_page.dart';
+import '../models/game_info.dart';
 
 class GameInputPage extends StatefulWidget {
   const GameInputPage({super.key});
@@ -23,6 +24,32 @@ class _GameInputPageState extends State<GameInputPage> {
 
   String _formatDateTime(DateTime dateTime) {
     return DateFormat('yyyy/MM/dd HH:mm').format(dateTime);
+  }
+
+  Future<void> _selectDateTime() async {
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: _startDateTime,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+    if (pickedDate != null) {
+      final TimeOfDay? pickedTime = await showTimePicker(
+        context: context,
+        initialTime: TimeOfDay.fromDateTime(_startDateTime),
+      );
+      if (pickedTime != null) {
+        setState(() {
+          _startDateTime = DateTime(
+            pickedDate.year,
+            pickedDate.month,
+            pickedDate.day,
+            pickedTime.hour,
+            pickedTime.minute,
+          );
+        });
+      }
+    }
   }
 
   @override
@@ -65,9 +92,7 @@ class _GameInputPageState extends State<GameInputPage> {
             children: [
 
               GestureDetector(
-                onTap: () {
-                  // あとで日時変更処理を書く
-                },
+                onTap: _selectDateTime,
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -144,18 +169,23 @@ class _GameInputPageState extends State<GameInputPage> {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: () {
+                    final gameInfo = GameInfo(
+                      gameDateTime: _startDateTime,
+                      shop: _shopController.text,
+                      machine: _machineController.text,
+                      machineNumber: int.tryParse(_machineNumberController.text) ?? 0,
+                      startTotalGame: int.tryParse(_totalGameController.text) ?? 0,
+                      startBig: int.tryParse(_bigController.text) ?? 0,
+                      startReg: int.tryParse(_regController.text) ?? 0,
+                      startCurrentGame: int.tryParse(_startGameController.text) ?? 0,
+                    );
 
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => GamePage(
-                          shop: _shopController.text,
-                          machine: _machineController.text,
-                          machineNumber: _machineNumberController.text,
-                        ),
+                        builder: (context) => GamePage(gameInfo: gameInfo),
                       ),
                     );
-
                   },
                   icon: const Icon(Icons.play_arrow),
                   label: const Text('開始'),

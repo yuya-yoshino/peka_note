@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'pages/home_page.dart';
 
 void main() {
-  runApp(const PekaNoteApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const GoGoNoteApp());
 }
 
-class PekaNoteApp extends StatelessWidget {
-  const PekaNoteApp({super.key});
+class GoGoNoteApp extends StatelessWidget {
+  const GoGoNoteApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'PEKA! NOTE',
+      title: 'GoGo Note',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
