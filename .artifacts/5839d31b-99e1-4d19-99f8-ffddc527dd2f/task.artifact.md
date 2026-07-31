@@ -1,0 +1,7 @@
+- [x] データベース更新メソッドの追加 (`DatabaseHelper#updateGame`)
+- [x] 実戦結果画面 (`GameResultPage`) への編集機能追加
+    - [x] AppBar に編集ボタンを追加
+    - [x] 編集ダイアログの実装
+    - [x] データベースへの更新処理と画面再描画
+- [x] 履歴一覧画面 (`HistoryListPage`) の更新 (戻り時のリフレッシュ)
+- [x] 動作確認
